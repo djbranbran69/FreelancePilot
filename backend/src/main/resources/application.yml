@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: freelancepilot
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/freelancepilot}
+    username: ${DB_USERNAME:freelancepilot}
+    password: ${DB_PASSWORD:freelancepilot}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          time_zone: Europe/Paris
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:change-me-in-production-this-is-a-very-long-dev-secret-key-123456}
+      expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+      issuer: freelancepilot
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:*,capacitor://*,http://*}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    com.freelancepilot: INFO
+    org.springframework.security: INFO

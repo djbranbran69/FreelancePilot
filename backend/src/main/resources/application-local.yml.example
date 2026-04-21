@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/freelancepilot
+    username: freelancepilot
+    password: freelancepilot
+
+app:
+  security:
+    jwt:
+      secret: dev-secret-change-me-at-least-32-chars-long-please-please
+      expiration-minutes: 1440
